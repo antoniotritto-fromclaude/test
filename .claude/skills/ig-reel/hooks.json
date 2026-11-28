@@ -1,0 +1,585 @@
+{
+  "version": "1.0",
+  "note": "26 hook formulas for Reels. A Reel has two hooks that fire at the same time and they are not the same sentence: the first thing you say, and the first thing on screen. The spoken hook has about two seconds. The on-screen hook has about one, because it is read before it is heard. Every formula here carries a template, a filled example, the on-screen version, what it is for, and the way it usually gets ruined. Each formula also carries a `match` regex, so the same vocabulary can name a hook found in the wild and not only write a new one. Walk them in `classify_order`, which is most specific first, case-insensitive.",
+  "rules": [
+    "Write the spoken line and the on-screen line separately. On screen is the shorter, blunter one, six words or fewer, no punctuation it does not need.",
+    "No setup. The video starts at the sentence you would normally reach at second six.",
+    "Say the number. 'A lot' is not a number and neither is 'so much time'.",
+    "The first frame is a hook too. A static talking head at 0:00 with no motion and no text is three hooks wasted.",
+    "If the hook would work for anyone else in your niche, it is not your hook. Put the thing only you can say in it.",
+    "A hook promises something. Deliver it before the halfway mark or the retention you bought gets handed back."
+  ],
+  "hooks": [
+    {
+      "id": 1,
+      "name": "Cost Confession",
+      "template": "{Specific amount} is what {one mistake} cost me.",
+      "example": "$18,000 is what one missing clause cost me.",
+      "on_screen": "$18,000 MISTAKE",
+      "best_for": "Trust, fast. People finish the videos where you are the one who looks bad.",
+      "trap": "A fake cost. 'It cost me my peace of mind' is not a number and everybody can hear that.",
+      "match": "\\$\\s?\\d[\\d,]*\\s+(?:is|was) what\\b|\\bcost (?:me|us|him|her|them)\\b|\\blost\\b[^.!?]{0,20}\\$\\s?\\d",
+      "it": {
+        "name": "Confessione di un costo",
+        "template": "{Cifra precisa}: ecco quanto mi è costato {un errore}.",
+        "example": "Quarantamila euro: ecco quanto è costata a un mio cliente una clausola mancante.",
+        "on_screen": "40.000 € PER UNA CLAUSOLA",
+        "best_for": "Fiducia, subito. Si finiscono i video in cui qualcuno ha sbagliato davvero.",
+        "trap": "Un costo finto. 'Mi è costato la serenità' non è un numero."
+      },
+      "match_it": "\\b(?:mi|ci|gli|le) (?:è|e') costat[oa]\\b|\\bho perso\\b[^.!?]{0,25}\\d|\\b\\d[\\d.]*\\s?(?:€|euro)\\b[^.!?]{0,20}\\b(?:per|a causa di) un"
+    },
+    {
+      "id": 2,
+      "name": "Negative Command",
+      "template": "Stop {common action}. Do {alternative} instead.",
+      "example": "Stop posting three times a day. Post twice and reply to every comment for an hour.",
+      "on_screen": "STOP POSTING DAILY",
+      "best_for": "Saves and arguments. The imperative gets attention that a statement does not.",
+      "trap": "Telling people to stop doing something nobody does. The habit has to be one the viewer recognises in themselves.",
+      "match": "^\\s*(?:stop|quit|never|don'?t|dont|please)\\b[^.!?]{0,30}\\b(?:do|be|make|buy|use|start|say|post|send|take|charge)?\\b|\\b(?:do not|don'?t|dont|never) (?:do|be|make|buy|use|start|say|post|take)\\b|\\bquit your\\b",
+      "it": {
+        "name": "Comando negativo",
+        "template": "Smetti di {azione comune}. Fai {alternativa}.",
+        "example": "Smetti di intestare tutto a tuo figlio. Prima scrivi le regole.",
+        "on_screen": "SMETTI DI FARE COSÌ",
+        "best_for": "Rompe un'abitudine diffusa e promette l'alternativa.",
+        "trap": "Un divieto senza alternativa. Diventa una predica."
+      },
+      "match_it": "^\\s*(?:smetti(?:la)? di|basta con|non (?:fare|intestare|firmare|comprare|aprire) (?:mai )?)"
+    },
+    {
+      "id": 3,
+      "name": "Nobody Tells You",
+      "template": "Nobody tells you that {uncomfortable truth about the thing they want}.",
+      "example": "Nobody tells you that your first 30 reels are supposed to flop.",
+      "on_screen": "YOUR FIRST 30 WILL FLOP",
+      "best_for": "New audiences. It positions you as the person who says the quiet part.",
+      "trap": "Picking a truth everybody already says. If the comments are agreeing before you finish, it was not a secret.",
+      "match": "\\b(?:nobody|no one|nobody ever)\\s+(?:ever\\s+)?(?:tells|told|talks|talked|says|said|mentions|teaches)\\b|\\bwhat (?:nobody|no one) (?:tells|says)\\b",
+      "it": {
+        "name": "Nessuno te lo dice",
+        "template": "Nessuno ti dice che {verità scomoda sulla cosa che desideri}.",
+        "example": "Nessuno ti dice che una holding può bloccare una famiglia per anni.",
+        "on_screen": "NESSUNO TE LO DICE",
+        "best_for": "Apre un segreto che il pubblico sente vero.",
+        "trap": "Una 'verità' che sanno tutti. Se è ovvia, non è un segreto."
+      },
+      "match_it": "\\bnessuno (?:ti|te lo|ve lo|vi|ne) (?:dice|dirà|racconta|spiega)\\b|\\bnessuno parla di\\b"
+    },
+    {
+      "id": 4,
+      "name": "The Replacement",
+      "template": "{This thing} replaced {expensive thing} for {price}.",
+      "example": "This $12 tool replaced the editor I was paying $2,000 a month.",
+      "on_screen": "$2,000 -> $12",
+      "best_for": "Demos and tool videos. The price gap does the work.",
+      "trap": "Overstating the replacement. If it replaced 60% of the job, say 60%, or the comments will say it for you.",
+      "match": "\\breplaced?\\b[^.!?]*\\$\\s?\\d|\\$\\s?\\d[^.!?]*\\breplaced?\\b|\\binstead of (?:paying|hiring)\\b",
+      "it": {
+        "name": "La sostituzione",
+        "template": "{Questa cosa} ha sostituito {cosa costosa} per {prezzo}.",
+        "example": "Una società semplice ha sostituito tre testamenti diversi.",
+        "on_screen": "1 SOCIETÀ, 0 LITI",
+        "best_for": "Mostra un'alternativa più semplice a qualcosa di complicato.",
+        "trap": "Un confronto falsato o una promessa di risparmio che non puoi dimostrare."
+      },
+      "match_it": "\\b(?:ha|hanno) sostituito\\b|\\bal posto di\\b[^.!?]{0,30}\\b(?:costa|serve)\\b"
+    },
+    {
+      "id": 5,
+      "name": "Time Collapse",
+      "template": "This used to take me {long time}. It now takes {short time}.",
+      "example": "Proposals used to take me five hours. They take twenty minutes now.",
+      "on_screen": "5 HOURS -> 20 MIN",
+      "best_for": "Process videos where the payoff is speed. Reads instantly on screen.",
+      "trap": "A ratio nobody believes. 40 hours to 4 seconds gets treated as a lie even when it is true.",
+      "match": "\\bused to take\\b|\\bnow (?:it )?(?:only )?takes?\\b|\\btakes? (?:me )?\\d+\\s*(?:sec|second|min|minute|hour|hr)",
+      "it": {
+        "name": "Il tempo che crolla",
+        "template": "Prima ci volevano {tempo lungo}. Oggi {tempo breve}.",
+        "example": "Una successione senza regole dura anni. Con un patto di famiglia, settimane.",
+        "on_screen": "ANNI → SETTIMANE",
+        "best_for": "Rende tangibile un miglioramento con due numeri.",
+        "trap": "Tempi inventati o non verificabili."
+      },
+      "match_it": "\\b(?:prima|una volta) (?:ci (?:volevano|voleva)|servivano|impiegavo)\\b|\\b(?:oggi|ora|adesso) (?:bastano|basta|ci vogliono)\\b"
+    },
+    {
+      "id": 6,
+      "name": "The Receipt",
+      "template": "I {did thing} for {N days}. Here are the actual numbers.",
+      "example": "I posted one reel a day for 60 days. Here is what it did to my DMs.",
+      "on_screen": "60 DAYS. REAL NUMBERS.",
+      "best_for": "Experiments. Pairs with a screen recording of the real dashboard, which is the whole value.",
+      "trap": "Not showing the screen. A numbers video with no screen recording is a numbers claim.",
+      "match": "\\bi\\s+\\w+(?:ed)?\\s+[^.!?]{0,30}\\bfor\\s+\\d+\\s+(?:days?|weeks?|months?|years?)\\b|\\bhere (?:are|is) (?:the|my)\\b[^.!?]*\\bnumbers\\b|\\bwe(?:'ll| will)? do \\$\\s?\\d",
+      "it": {
+        "name": "La ricevuta",
+        "template": "Ho {fatto una cosa} per {N giorni}. Ecco i numeri veri.",
+        "example": "Ho letto 30 bilanci di holding di famiglia. Ecco cosa hanno in comune.",
+        "on_screen": "30 BILANCI LETTI",
+        "best_for": "Prova concreta: hai fatto il lavoro, porti i dati.",
+        "trap": "Numeri senza fonte. Ogni cifra deve essere verificabile."
+      },
+      "match_it": "\\bho (?:\\w+ ){0,3}per \\d+\\s?(?:giorni|settimane|mesi|anni)\\b|\\becco i numeri\\b"
+    },
+    {
+      "id": 7,
+      "name": "Wrong Way, Right Way",
+      "template": "You are doing {thing} wrong, and it is not your fault. {The fix}.",
+      "example": "You are writing captions wrong, and it is not your fault. Instagram hides everything after line one.",
+      "on_screen": "YOUR CAPTIONS ARE CUT",
+      "best_for": "Teaching. The 'not your fault' half stops it reading as an insult, which is what kills this one.",
+      "trap": "Skipping the absolution. 'You are doing it wrong' on its own makes people leave rather than learn.",
+      "match": "\\b(?:big(?:gest)?|common|the) mistake\\b|\\bmistake (?:that|people|i)\\b|\\byou'?(?:re| are) doing\\b[^.!?]*\\bwrong\\b|\\bdoing (?:it|this) wrong\\b",
+      "it": {
+        "name": "Modo sbagliato, modo giusto",
+        "template": "Stai sbagliando {cosa}, e non è colpa tua. {La soluzione}.",
+        "example": "Stai pensando all'eredità come a una divisione. È un passaggio di comando.",
+        "on_screen": "LO STAI FACENDO MALE",
+        "best_for": "Corregge senza umiliare, poi dà la chiave.",
+        "trap": "Accusare il pubblico. Senza 'non è colpa tua' suona arrogante."
+      },
+      "match_it": "\\b(?:stai|state) (?:sbagliando|facendo (?:\\w+ )?(?:male|nel modo sbagliato))\\b|\\bnon è colpa tua\\b"
+    },
+    {
+      "id": 8,
+      "name": "Insider Leak",
+      "template": "I spent {N years} {inside the thing}. Here is what we never said out loud.",
+      "example": "I spent six years selling agency retainers. Here is what we never put in the proposal.",
+      "on_screen": "6 YEARS INSIDE",
+      "best_for": "Authority without a credential slide. Works only if the years are real.",
+      "trap": "Promising a secret and delivering the brochure. The comments are merciless about this one.",
+      "match": "\\bi (?:spent|worked|ran|was|have been)\\b[^.!?]*\\b\\d+\\s*\\+?\\s*years?\\b|\\bwe never (?:told|said|showed)\\b|\\bnobody (?:puts|tells you about)\\b|\\bi (?:sell|sold|run)\\b[^.!?]*\\$\\s?\\d",
+      "it": {
+        "name": "Fuga di notizie dall'interno",
+        "template": "Ho passato {N anni} {dentro il settore}. Ecco cosa non diciamo mai ad alta voce.",
+        "example": "Faccio questo lavoro da anni. Ecco la domanda che i clienti non fanno mai.",
+        "on_screen": "DA DENTRO IL SETTORE",
+        "best_for": "Autorevolezza: parli da chi ha visto le cose da vicino.",
+        "trap": "Rivelare informazioni riservate o parlare male di colleghi. Mai."
+      },
+      "match_it": "\\bho (?:passato|lavorato) \\d+ anni\\b|\\becco cosa non (?:diciamo|ti diciamo|vi diciamo)\\b|\\bda dentro\\b"
+    },
+    {
+      "id": 9,
+      "name": "The Steal",
+      "template": "Steal this {artifact}. It took me {time} to get right.",
+      "example": "Steal this four-line follow-up. It took me two years and a lot of dead leads.",
+      "on_screen": "STEAL THIS",
+      "best_for": "Saves and sends, which are the two metrics that move reach the most.",
+      "trap": "The artifact not being on screen. If they cannot screenshot it, there is nothing to steal.",
+      "match": "^\\s*steal\\b|\\bsteal (?:this|these|my)\\b|^\\s*(?:here'?s|this is) (?:the|my) (?:exact|literal)\\b",
+      "it": {
+        "name": "Rubalo",
+        "template": "Ruba questo {strumento}. Mi ci sono voluti {tempo} per farlo bene.",
+        "example": "Ruba queste 5 domande da fare prima di creare una holding.",
+        "on_screen": "RUBA QUESTA CHECKLIST",
+        "best_for": "Dà qualcosa di utile subito: si salva e si condivide.",
+        "trap": "Promettere uno strumento e consegnare un'ovvietà."
+      },
+      "match_it": "^\\s*(?:ruba|copia|salva(?:ti)?) (?:questa|questo|queste|questi)\\b"
+    },
+    {
+      "id": 10,
+      "name": "If This, Then Watch",
+      "template": "If you {specific situation}, this {short time} fixes it.",
+      "example": "If your reels get views and no followers, the next 40 seconds fix it.",
+      "on_screen": "VIEWS BUT NO FOLLOWERS?",
+      "best_for": "Qualifying hard. Fewer people stay, and the ones who do are the ones who buy.",
+      "trap": "A situation so broad it qualifies nobody. 'If you want to grow' is not a situation.",
+      "match": "^\\s*if (?:you|i|we|your|my|they)\\b",
+      "it": {
+        "name": "Se sei in questa situazione",
+        "template": "Se {situazione precisa}, questi {pochi secondi} ti servono.",
+        "example": "Se hai uno studio e due figli, questi 30 secondi ti servono.",
+        "on_screen": "HAI UNO STUDIO E 2 FIGLI?",
+        "best_for": "Seleziona il pubblico giusto in una riga.",
+        "trap": "Una situazione troppo generica: 'se hai dei soldi'."
+      },
+      "match_it": "^\\s*se (?:hai|sei|stai|anche tu)\\b[^.!?]{3,60}\\b(?:questo|questi|guarda|ascolta|ti serve|ti servono)\\b"
+    },
+    {
+      "id": 11,
+      "name": "Numbered With A Favourite",
+      "template": "{N} {things} that {outcome}. Number {k} is the one nobody uses.",
+      "example": "Five caption edits that double saves. Number four is the one nobody does.",
+      "on_screen": "5 EDITS. #4 IS THE ONE.",
+      "best_for": "Retention through the middle: naming a favourite gives people a reason to stay past three.",
+      "trap": "N above seven. Nobody believes you have nine good ones, and you do not.",
+      "match": "^\\s*(?:here are\\s+)?\\d+\\s+\\w+|\\bnumber \\d+\\b|\\b(?:three|four|five|seven|ten)\\s+\\w+\\s+(?:every|that|you)\\b",
+      "it": {
+        "name": "Elenco con la preferita",
+        "template": "{N} {cose} che {risultato}. La numero {k} non la usa nessuno.",
+        "example": "3 clausole che evitano le liti tra eredi. La terza non la usa nessuno.",
+        "on_screen": "3 CLAUSOLE ANTI-LITE",
+        "best_for": "Struttura chiara, con un motivo per arrivare in fondo.",
+        "trap": "Elenchi lunghi senza un elemento che si distingua."
+      },
+      "match_it": "^\\s*\\d+\\s+\\w+[^.!?]{0,60}\\b(?:la|il) (?:numero \\d+|terz[oa]|quart[oa]|quint[oa]|ultim[oa])\\b"
+    },
+    {
+      "id": 12,
+      "name": "The Objection",
+      "template": "\"{Objection they actually say}.\" Fine. Here is the version that works anyway.",
+      "example": "\"I don't want to be on camera.\" Fine. Here is the faceless version that still sells.",
+      "on_screen": "\"I HATE BEING ON CAMERA\"",
+      "best_for": "Selling to the people who already said no once.",
+      "trap": "Inventing the objection. Pull it verbatim from a DM or a comment, including the bad grammar.",
+      "match": "^\\s*[\\\"“'][^\\\"”']{5,120}[\\\"”'][,.]?\\s*(?:fine|ok|okay|sure|right|here)",
+      "it": {
+        "name": "L'obiezione",
+        "template": "\"{Obiezione che dicono davvero}.\" Va bene. Ecco la versione che funziona lo stesso.",
+        "example": "\"La holding è roba da miliardari.\" Va bene. Guarda cosa fa per uno studio medico.",
+        "on_screen": "\"ROBA DA MILIARDARI\"",
+        "best_for": "Toglie di mezzo il dubbio principale del pubblico.",
+        "trap": "Un'obiezione inventata che nessuno fa davvero."
+      },
+      "match_it": "^\\s*[\\\"«“][^\\\"»”]{5,90}[\\\"»”]\\s*(?:va bene|d'accordo|certo|ok)\\b"
+    },
+    {
+      "id": 13,
+      "name": "Before And After, On Screen",
+      "template": "{Show the old thing}. {Show the new thing}. {One sentence on the lever}.",
+      "example": "This was my profile in March. This is it now. I changed the name field, nothing else.",
+      "on_screen": "MARCH  /  NOW",
+      "best_for": "Anything visual. The cut between the two frames is the hook, the words are secondary.",
+      "trap": "Three levers. Name one thing that changed or the transformation stops being believable.",
+      "match": "\\b(?:this|that) was\\b[^.!?]*[.!?]\\s*(?:this|that) is\\b|\\bbefore\\b[^.!?]*\\bafter\\b|\\bi (?:look|looked) back at\\b",
+      "it": {
+        "name": "Prima e dopo, a schermo",
+        "template": "{Mostra la situazione vecchia}. {Mostra la nuova}. {Una frase sulla leva}.",
+        "example": "Così era intestato lo studio. Così è oggi. Una sola firma ha cambiato tutto.",
+        "on_screen": "PRIMA / DOPO",
+        "best_for": "Il confronto visivo spiega più di dieci frasi.",
+        "trap": "Un 'dopo' che promette risultati economici. Niente promesse di rendimento."
+      },
+      "match_it": "\\bprima\\b[^.!?]{0,40}\\.\\s*(?:dopo|oggi|adesso)\\b"
+    },
+    {
+      "id": 14,
+      "name": "The Callout",
+      "template": "{Specific group}, this is the one you have been ignoring.",
+      "example": "Photographers charging under $2,000: this is the pricing page you have been avoiding.",
+      "on_screen": "PHOTOGRAPHERS UNDER $2K",
+      "best_for": "Cutting a broad audience down to the one that converts. Send rate goes up because people tag each other.",
+      "trap": "A group so large it is not a callout. 'Entrepreneurs' is not a group.",
+      "match": "^\\s*(?:every|all|any)\\s+\\w+|^\\s*[a-z][\\w ]{2,28}(?:ers|ists|ors|ants)\\b\\s*[,:]|^\\s*for (?:viewers|people|anyone|those|everyone)\\b|^\\s*(?:attention|listen up)\\b",
+      "it": {
+        "name": "La chiamata diretta",
+        "template": "{Gruppo preciso}, questa è quella che state ignorando.",
+        "example": "Medici con uno studio associato: questa è la clausola che state ignorando.",
+        "on_screen": "MEDICI, ASCOLTATE",
+        "best_for": "Chiama per nome il tuo pubblico ideale.",
+        "trap": "Un gruppo troppo ampio: 'imprenditori' da solo non basta."
+      },
+      "match_it": "^\\s*(?:medici|dentisti|avvocati|notai|commercialisti|imprenditori|professionisti|genitori)\\b[^.!?]{0,40}[,:]"
+    },
+    {
+      "id": 15,
+      "name": "The Flop Record",
+      "template": "My first {N} {attempts} did nothing. Here is what changed on {N+1}.",
+      "example": "My first 47 reels averaged 300 views. Number 48 did 400,000. One thing was different.",
+      "on_screen": "47 FLOPS, THEN THIS",
+      "best_for": "People at the start, which is most of the audience. High comment rate.",
+      "trap": "Making the change sound like luck. If the answer is 'I got lucky', there is no video.",
+      "match": "\\bmy first\\s+\\d+\\b|\\bfirst\\s+\\d+\\s+(?:reels?|videos?|posts?|clients?|months?)\\b",
+      "it": {
+        "name": "Il registro dei flop",
+        "template": "Le mie prime {N} {prove} non hanno funzionato. Ecco cosa è cambiato alla {N+1}.",
+        "example": "Le prime tre famiglie che ho seguito litigavano sempre sullo stesso punto.",
+        "on_screen": "3 FAMIGLIE, 1 ERRORE",
+        "best_for": "Umiltà e metodo nello stesso respiro.",
+        "trap": "Un flop inventato per sembrare umili."
+      },
+      "match_it": "\\b(?:i miei|le mie) prim[ie] \\d+\\b|\\bnon (?:ha|hanno) funzionato\\b"
+    },
+    {
+      "id": 16,
+      "name": "The Verbatim Question",
+      "template": "\"{Question exactly as it was asked}\" - I get this every week.",
+      "example": "\"How do I post consistently without hating it?\" I get this one every week.",
+      "on_screen": "ASKED EVERY WEEK",
+      "best_for": "Search. A question typed the way people type it is what Instagram search is matching against.",
+      "trap": "Tidying the question up. The value is that it is in their words, typos and all.",
+      "match": "^\\s*[\\\"“']?(?:how|what|what'?s|why|when|where|who|which|can|should|do|does|did|is|are|have you|would you)\\b[^?]{3,110}\\?",
+      "it": {
+        "name": "La domanda testuale",
+        "template": "\"{Domanda esattamente come l'hanno fatta}\": me la fanno ogni settimana.",
+        "example": "\"Se muoio domani, chi decide in azienda?\" Me lo chiedono ogni settimana.",
+        "on_screen": "\"SE MUOIO DOMANI…\"",
+        "best_for": "Le parole del pubblico sono il gancio più credibile.",
+        "trap": "Una domanda riscritta in modo che nessuno la direbbe così."
+      },
+      "match_it": "\\bme l[oa] (?:chiedono|domandano) (?:ogni|tutte le|spesso)\\b|\\bmi chiedono sempre\\b"
+    },
+    {
+      "id": 17,
+      "name": "Head To Head",
+      "template": "{A} versus {B}. I ran both for {time} and one of them was not close.",
+      "example": "Carousels versus reels. I ran both for 90 days and it was not close.",
+      "on_screen": "CAROUSELS vs REELS",
+      "best_for": "Comments. People arrive already holding an opinion, which is the point.",
+      "trap": "Refusing to pick. A comparison with a diplomatic ending is a video with no ending.",
+      "match": "\\b(?:vs\\.?|versus)\\b|\\bdifferences? between\\b|\\b(?:a|the) or (?:b|the)\\b",
+      "it": {
+        "name": "Testa a testa",
+        "template": "{A} contro {B}. Li ho messi a confronto e non c'è partita.",
+        "example": "Testamento contro holding: chi protegge davvero lo studio?",
+        "on_screen": "TESTAMENTO VS HOLDING",
+        "best_for": "Confronto netto, il pubblico vuole sapere chi vince.",
+        "trap": "Un confronto truccato a favore di un prodotto."
+      },
+      "match_it": "\\b(?:contro|vs\\.?|oppure)\\b[^.!?]{0,40}\\?|\\b\\w+ (?:contro|vs\\.?) \\w+"
+    },
+    {
+      "id": 18,
+      "name": "Cold Open Demo",
+      "template": "{Start mid-action, already doing the thing.} Watch what this does.",
+      "example": "Watch what happens when I paste a competitor's caption into this.",
+      "on_screen": "WATCH THIS",
+      "best_for": "Screen recordings and anything with a visible result. No setup at all, the hand is already moving.",
+      "trap": "A result that takes twelve seconds to arrive. If the payoff is slow, cut to it and show the wait afterwards.",
+      "match": "^\\s*watch (?:what|this|me)\\b|^\\s*(?:let me|lemme) show you\\b|^\\s*repeat after me\\b",
+      "it": {
+        "name": "Apertura in azione",
+        "template": "{Inizi a metà azione, già facendo la cosa.} Guarda cosa succede.",
+        "example": "Firmo l'atto, chiudo la penna. Guarda cosa cambia per i tuoi figli.",
+        "on_screen": "GUARDA COSA CAMBIA",
+        "best_for": "Movimento nel primo fotogramma.",
+        "trap": "Un'azione finta, messa in scena male."
+      },
+      "match_it": "\\bguarda (?:cosa|che cosa) (?:succede|fa|cambia)\\b"
+    },
+    {
+      "id": 19,
+      "name": "The Deadline",
+      "template": "{Thing} changes on {date}. Do {action} before then.",
+      "example": "Your top nine grid crops change the second you post a reel. Fix the covers first.",
+      "on_screen": "BEFORE YOU POST AGAIN",
+      "best_for": "Urgency that is real. Platform changes, seasonal windows, policy updates.",
+      "trap": "Manufactured urgency. One fake deadline and every future one is discounted.",
+      "match": "\\bbefore (?:you|it|they|the)\\b[^.!?]*\\b(?:change|changes|end|ends|close|closes|expires|goes)\\b|\\bchanges on\\b|\\bby 20\\d\\d\\b",
+      "it": {
+        "name": "La scadenza",
+        "template": "{Cosa} cambia il {data}. Fai {azione} prima.",
+        "example": "La norma cambia dal 1° gennaio. Ecco cosa controllare prima.",
+        "on_screen": "DAL 1° GENNAIO CAMBIA",
+        "best_for": "Urgenza vera, legata a una data reale.",
+        "trap": "Una scadenza inventata o una data non verificata."
+      },
+      "match_it": "\\b(?:cambia|scade|entra in vigore) (?:il|dal|entro)\\b|\\bprima del \\d+\\b|\\bentro il \\d+\\b"
+    },
+    {
+      "id": 20,
+      "name": "Permission",
+      "template": "You do not need {the thing everyone says you need}.",
+      "example": "You do not need a niche. You need one person you can name.",
+      "on_screen": "YOU DON'T NEED A NICHE",
+      "best_for": "Relief. Very high save rate, because it removes a blocker rather than adding a task.",
+      "trap": "Removing the blocker and putting nothing in its place. The second half is the whole video.",
+      "match": "\\byou (?:do not|don'?t|dont) need\\b|\\bstop (?:trying to|worrying about)\\b",
+      "it": {
+        "name": "Il permesso",
+        "template": "Non ti serve {la cosa che tutti dicono che ti serve}.",
+        "example": "Non ti serve un patrimonio da milioni per pensare al passaggio generazionale.",
+        "on_screen": "NON TI SERVE UN IMPERO",
+        "best_for": "Toglie una barriera e allarga il pubblico.",
+        "trap": "Un permesso che diventa consulenza personalizzata."
+      },
+      "match_it": "^\\s*non (?:ti|vi) serv(?:e|ono)\\b|\\bnon hai bisogno di\\b"
+    },
+    {
+      "id": 21,
+      "name": "Mid-Sentence Start",
+      "template": "{...and that is when {the turn}.}",
+      "example": "...and that is when the client asked for the money back. Three days after approving it.",
+      "on_screen": "HE ASKED FOR A REFUND",
+      "best_for": "Stories. Starting mid-scene makes the viewer feel they arrived late, which is a reason to stay.",
+      "trap": "Never going back to fill in the gap. Deliver the setup by second eight or it reads as a mistake.",
+      "match": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:and (?:that'?s|that is|then) when|so (?:he|she|they) (?:said|asked))\\b|^\\s*(?:uh|um)\\b",
+      "it": {
+        "name": "Inizio a metà frase",
+        "template": "{...ed è lì che {la svolta}.}",
+        "example": "...e quel giorno il notaio ha chiesto: chi di voi tre decide?",
+        "on_screen": "…E POI IL NOTAIO",
+        "best_for": "Ti fa entrare in una storia già iniziata.",
+        "trap": "Un inizio confuso che non si capisce senza contesto."
+      },
+      "match_it": "^\\s*(?:\\.\\.\\.|…)\\s*(?:e|ed|ma|poi)\\b|^\\s*(?:e|ma) (?:poi|così|quel giorno)\\b"
+    },
+    {
+      "id": 22,
+      "name": "Contrarian Flip",
+      "template": "{Well-known saying, inverted.}",
+      "example": "Nice guys finish first.",
+      "on_screen": "NICE GUYS FINISH FIRST",
+      "best_for": "Comments. The viewer has to stop and check whether they misheard you.",
+      "trap": "Flipping a saying nobody says. The original has to be a reflex, or the inversion is just a sentence.",
+      "match": "^\\s*[A-Za-z][\\w' ]{2,34}\\b(?:finish|finishes|win|wins|lose|loses|beats?|is|are)\\s+(?:first|last|dead|wrong|right|better|overrated|underrated)\\b",
+      "it": {
+        "name": "Il ribaltamento",
+        "template": "{Detto famoso, rovesciato.}",
+        "example": "Patti chiari, amicizia lunga. Nelle famiglie succede il contrario.",
+        "on_screen": "PATTI CHIARI? NON BASTA",
+        "best_for": "Sorprende partendo da qualcosa di familiare.",
+        "trap": "Un ribaltamento solo per provocare, senza sostanza."
+      },
+      "match_it": "\\b(?:si dice (?:che|sempre)|tutti dicono|lo sanno tutti)\\b|\\bsucced[ea] (?:il|l')(?:esatto )?contrario\\b"
+    },
+    {
+      "id": 23,
+      "name": "The Statistic",
+      "template": "{N}% of {group} {surprising fact}.",
+      "example": "33% of high school graduates never read another book.",
+      "on_screen": "33% NEVER READ AGAIN",
+      "best_for": "Sends. A number a person can repeat at dinner gets sent to somebody.",
+      "trap": "A statistic you cannot source. Say where it came from in the video or do not use it.",
+      "match": "^\\s*\\d[\\d,.]*\\s?%|\\b\\d[\\d,.]*\\s?%\\s+of\\b",
+      "it": {
+        "name": "La statistica",
+        "template": "{N}% di {gruppo} {fatto sorprendente}.",
+        "example": "Solo una piccola parte delle imprese familiari arriva alla terza generazione.",
+        "on_screen": "QUANTE ARRIVANO ALLA 3ª?",
+        "best_for": "Un dato forte dà autorevolezza.",
+        "trap": "Un dato senza fonte. Ogni percentuale va citata."
+      },
+      "match_it": "^\\s*\\d+[.,]?\\d*\\s?%|\\b\\d+\\s?(?:su|ogni) \\d+\\b"
+    },
+    {
+      "id": 24,
+      "name": "The Reveal",
+      "template": "This is the new {thing}.",
+      "example": "This is the new Sony point and shoot, and it fixes the one thing I hated.",
+      "on_screen": "THE NEW ONE",
+      "best_for": "Anything physical or visual. The object is the hook and the words are captions on it.",
+      "trap": "Holding the thing up without saying what it changes. A reveal with no stake is an advert.",
+      "match": "^\\s*(?:so,?\\s+)?(?:this|these|here) (?:is|are)\\s+(?:the\\s+)?(?:new|my new)\\b|^\\s*(?:so,?\\s+)?this (?:new|tiny|little)\\b|^\\s*this \\w+ has (?:the|a)\\b",
+      "it": {
+        "name": "La rivelazione",
+        "template": "Questo è il nuovo {cosa}.",
+        "example": "Questo è il nuovo testamento delle famiglie imprenditoriali.",
+        "on_screen": "IL NUOVO TESTAMENTO",
+        "best_for": "Presenta un'idea come il modo nuovo di fare le cose.",
+        "trap": "Spacciare per nuovo qualcosa che esiste da decenni."
+      },
+      "match_it": "^\\s*(?:questo|questa) è (?:il nuovo|la nuova|il vero|la vera)\\b"
+    },
+    {
+      "id": 25,
+      "name": "Someone Else's Result",
+      "template": "There was one {person} who {outcome} in {time}.",
+      "example": "There was one creator who grew a million subscribers in a single month.",
+      "on_screen": "1M SUBS IN ONE MONTH",
+      "best_for": "Proof when the user does not have their own number yet. Third-person is allowed if it is true.",
+      "trap": "No name and no link. An anonymous miracle is a rumour.",
+      "match": "\\bthere (?:was|is) (?:one|a|this)\\b|\\b(?:one|a) (?:guy|girl|creator|student|founder|kid|client|friend) (?:i know |who |that )(?:\\w+ed|grew|made|built|went|took|got|hit)\\b|\\bwe had a new\\b",
+      "it": {
+        "name": "Il risultato di qualcun altro",
+        "template": "C'era un {persona} che {risultato} in {tempo}.",
+        "example": "C'era un dentista che in tre mesi ha rimesso d'accordo quattro fratelli.",
+        "on_screen": "UN DENTISTA, 4 FRATELLI",
+        "best_for": "Storia con un protagonista: il pubblico si immedesima.",
+        "trap": "Un cliente riconoscibile o un risultato non autorizzato. Riservatezza prima di tutto."
+      },
+      "match_it": "^\\s*c'(?:era|è) (?:un|una|uno)\\b"
+    },
+    {
+      "id": 26,
+      "name": "The Superlative",
+      "template": "The {fastest / biggest / only} {thing} is {the answer}.",
+      "example": "The fastest way to get confident is to build evidence you cannot argue with.",
+      "on_screen": "THE FASTEST WAY",
+      "best_for": "One-claim videos with no story attached. It is the most common shape in the wild and the easiest to write badly.",
+      "trap": "A superlative with a soft answer. If the second half is 'consistency', you have said nothing and the comments will tell you.",
+      "match": "^\\s*(?:the\\s+)?(?:fastest|quickest|best|worst|biggest|greatest|easiest|hardest|only|number one|#1|most important)\\s+\\w+|\\bthe (?:fastest|best|worst|biggest|greatest|only) way to\\b",
+      "it": {
+        "name": "Il superlativo",
+        "template": "Il {più veloce / più grande / unico} {cosa} è {la risposta}.",
+        "example": "L'errore più costoso in un passaggio generazionale è non decidere.",
+        "on_screen": "L'ERRORE PIÙ COSTOSO",
+        "best_for": "Promette la cosa più importante su un tema.",
+        "trap": "Superlativi gonfiati che non puoi dimostrare."
+      },
+      "match_it": "\\b(?:il|lo|la|l')\\s?(?:\\w+ )?più (?:\\w+)\\b|\\bl'unic[oa]\\b|\\bil miglior[e]?\\b"
+    },
+    {
+      "id": 27,
+      "name": "The Dynasty",
+      "it": {
+        "name": "La dinastia",
+        "template": "{Famiglia o fondatore} ha costruito {impero}. {Il nodo patrimoniale} lo ha quasi fermato.",
+        "example": "Leonardo Del Vecchio ha lasciato otto eredi. E una sola porta d'ingresso.",
+        "on_screen": "8 EREDI, 1 PORTA",
+        "best_for": "Pilastro 1: storie di imprese e dinastie italiane come ancora narrativa.",
+        "trap": "Dettagli non verificati o gossip familiare. Solo fatti pubblici, con fonte."
+      },
+      "match_it": "(?i)\\b(?:ha|hanno) (?:lasciato|costruito|fondato)\\b[^.!?]{0,40}\\b(?:eredi|figli|impero|azienda|gruppo)\\b"
+    },
+    {
+      "id": 28,
+      "name": "The Concrete Case",
+      "it": {
+        "name": "Il caso concreto",
+        "template": "{Professione}, {situazione patrimoniale}. Cosa succede se {evento}?",
+        "example": "Dentista, 58 anni, uno studio e tre figli. Cosa succede se domani non c'è più?",
+        "on_screen": "DENTISTA, 3 FIGLI",
+        "best_for": "Pilastro 2: assetti patrimoniali spiegati con casi concreti.",
+        "trap": "Diventare consulenza personalizzata. Il caso è un esempio, non un consiglio."
+      },
+      "match_it": "(?i)^\\s*(?:medico|dentista|avvocato|notaio|commercialista|imprenditore|imprenditrice)\\b[^.!?]{0,60}(?:\\.|,)[^.!?]{0,60}\\bcosa succede\\b"
+    },
+    {
+      "id": 29,
+      "name": "The News, Read Differently",
+      "it": {
+        "name": "La notizia letta diversamente",
+        "template": "Tutti parlano di {notizia}. Nessuno guarda {il dettaglio patrimoniale}.",
+        "example": "Tutti parlano del prezzo di Delfin. Nessuno guarda la clausola dell'88%.",
+        "on_screen": "IL DETTAGLIO CHE MANCA",
+        "best_for": "Pilastro 3: mercati e notizie lette in chiave patrimoniale.",
+        "trap": "Commentare titoli o mercati con previsioni di rendimento. Mai."
+      },
+      "match_it": "(?i)\\btutti (?:parlano|guardano|commentano)\\b[^!?]{0,60}\\bnessuno\\b"
+    }
+  ],
+  "classify_order": [
+    29,
+    28,
+    27,
+    1,
+    23,
+    5,
+    4,
+    3,
+    15,
+    20,
+    7,
+    9,
+    26,
+    25,
+    24,
+    18,
+    17,
+    8,
+    6,
+    16,
+    12,
+    10,
+    2,
+    13,
+    19,
+    21,
+    22,
+    11,
+    14
+  ],
+  "note_it": "Adattamento italiano: ogni formula ha un blocco `it` (nome, schema, esempio, testo a schermo, a cosa serve, trappola) e una regex `match_it` per riconoscerla nei ganci italiani. Le formule 27-29 sono nuove e legate ai pilastri di Antonio Tritto.",
+  "rules_it": [
+    "Scrivi separati la frase parlata e il testo a schermo. A schermo massimo sei parole.",
+    "Niente preamboli: il video parte dalla frase che diresti al sesto secondo.",
+    "Di' il numero, ma solo se ha una fonte. 'Tanti soldi' non è un numero.",
+    "Compliance: mai promesse di rendimento, mai nomi di prodotti con performance, mai consulenza personalizzata."
+  ]
+}
